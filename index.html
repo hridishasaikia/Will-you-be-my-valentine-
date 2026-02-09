@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Favorite Person ❤️</title>
+    <style>
+        body {
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #fce4ec 0%, #f8bbd0 100%);
+            font-family: 'Segoe UI', sans-serif;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        #overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: #ff4081;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 100;
+            color: white;
+            cursor: pointer;
+            transition: 0.5s;
+        }
+
+        .heart-icon { font-size: 80px; animation: beat 1s infinite; }
+        @keyframes beat { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.2); } }
+
+        .card {
+            background: white;
+            padding: 20px;
+            border-radius: 30px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            max-width: 400px;
+            width: 90%;
+            display: none;
+            position: relative;
+        }
+
+        .photo-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .photo-grid img {
+            width: 100%;
+            height: 120px;
+            border-radius: 10px;
+            object-fit: cover;
+            border: 3px solid #fff;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        h1 { color: #d81b60; font-size: 20px; margin-bottom: 10px; }
+        p { color: #ad1457; font-size: 16px; }
+
+        .btn-container {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            height: 60px;
+            margin-top: 20px;
+            position: relative;
+        }
+
+        button {
+            padding: 10px 20px;
+            font-size: 16px;
+            font-weight: bold;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: 0.2s;
+            z-index: 10;
+        }
+
+        #yesBtn { background: #ff4081; color: white; }
+        #noBtn { background: #eeeeee; color: #757575; position: absolute; left: 55%; }
+
+        .confetti {
+            position: absolute;
+            width: 10px; height: 10px;
+            border-radius: 50%;
+            animation: fall 3s linear infinite;
+        }
+        @keyframes fall { to { transform: translateY(100vh) rotate(360deg); } }
+    </style>
+</head>
+<body>
+
+    <div id="overlay" onclick="startEverything()">
+        <div class="heart-icon">❤️</div>
+        <h2 style="font-family: 'Arial'; margin-top: 20px;">Open Me</h2>
+        <p style="color: white; opacity: 0.8;">(Tap to start our song)</p>
+    </div>
+
+    <div class="card" id="mainCard">
+        <div class="photo-grid">
+            <img src="https://i.pinimg.com/originals/de/a8/57/dea857e10dac6a9ee67acca5c2601959.jpg" alt="Gift">
+            <img src="https://i.pinimg.com/originals/47/06/c8/4706c824d4728d54b92ed77c8e556a9a.jpg" alt="Poster">
+            <img src="https://i.pinimg.com/originals/33/71/d1/3371d1813fc31fab3806a45a5333e765.jpg" alt="Surprise">
+            <img src="https://i.pinimg.com/originals/56/48/68/56486813a3da92e8e0c6193583c6fbcb.webp" alt="Anya and Damian">
+        </div>
+        
+        <h1 id="questionText">Will you be my Valentine? ❤️</h1>
+        <p id="subText">You're my teenage dream...</p>
+        
+        <div class="btn-container">
+            <button id="yesBtn" onclick="celebrate()">Yes</button>
+            <button id="noBtn" onmouseover="moveButton()" onclick="celebrate()">No</button>
+        </div>
+    </div>
+
+    <div id="player" style="display:none;"></div>
+
+    <script>
+        var tag = document.createElement('script');
+        tag.src = "https://www.youtube.com/iframe_api";
+        var firstScriptTag = document.getElementsByTagName('script')[0];
+        firstScriptTag.parentNode.insertBefore(tag, firstScriptTag);
+
+        var player;
+        function onYouTubeIframeAPIReady() {
+            player = new YT.Player('player', {
+                height: '0', width: '0',
+                videoId: 'Wp_hX9_G980', 
+                playerVars: { 'autoplay': 0, 'controls': 0, 'loop': 1 },
+            });
+        }
+
+        function startEverything() {
+            document.getElementById('overlay').style.opacity = '0';
+            setTimeout(() => {
+                document.getElementById('overlay').style.display = 'none';
+                document.getElementById('mainCard').style.display = 'block';
+                player.playVideo();
+            }, 500);
+        }
+
+        function moveButton() {
+            const noBtn = document.getElementById('noBtn');
+            const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+            const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+            noBtn.style.position = 'fixed';
+            noBtn.style.left = x + 'px';
+            noBtn.style.top = y + 'px';
+            
+            if(Math.random() > 0.4) {
+                noBtn.innerText = "Yes";
+                noBtn.style.background = "#ff4081";
+                noBtn.style.color = "white";
+            }
+        }
+
+        function celebrate() {
+            const card = document.getElementById('mainCard');
+            card.innerHTML = `
+                <div style="font-size: 60px; margin-bottom: 20px;">🥰</div>
+                <h1 style="color: #d81b60;">I knew you'd say yes! ❤️</h1>
+                <p>I love you forever!</p>
+                <div style="font-size: 25px; margin-top: 15px;">🌹💌✨</div>
+            `;
+            document.body.style.background = "#f48fb1";
+            for(let i=0; i<50; i++) {
+                const c = document.createElement('div');
+                c.className = 'confetti';
+                c.style.left = Math.random() * 100 + 'vw';
+                c.style.backgroundColor = ['#ff4081','#ff80ab','#f50057'][Math.floor(Math.random()*3)];
+                c.style.animationDelay = Math.random() * 3 + 's';
+                document.body.appendChild(c);
+            }
+        }
+    </script>
+</body>
+</html>
